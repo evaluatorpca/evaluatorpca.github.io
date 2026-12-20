@@ -13,7 +13,9 @@
     body{margin:0;background:#f2f3f5;color:#102345;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
     .wrap{max-width:760px;margin:38px auto;padding:0 18px}
     .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 40px #10234518}
-    .hero{background:#0b1c3b;color:white;padding:36px 34px;border-top:7px solid #cda44e}
+    .hero{background:#0b1c3b;color:white;padding:36px 34px;border-top:7px solid #cda44e;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+    .hero-text{flex:1}
+    .hero-logo{width:130px;max-width:32%;height:auto;border-radius:12px;border:1px solid #d7b76a55;flex-shrink:0}
     .eyebrow{color:#e6c67b;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
     h1{font-size:clamp(27px,5vw,39px);line-height:1.15;margin:12px 0}
     h2{font-size:21px;margin:0 0 15px}
@@ -41,9 +43,14 @@
     .file-box{padding:14px;background:#f8f9fb;border:1px dashed #cda44e;border-radius:11px;margin-bottom:15px}
     .check-label{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#59677b;cursor:pointer;line-height:1.4;margin-bottom:16px}
     .check-label a{color:#123f83;text-decoration:underline}
-    @media(max-width:480px){
+    .success-box{display:none;padding:28px 22px;background:#f8f9fb;border:1px solid #cda44e;border-radius:14px;text-align:center}
+    .success-box h3{color:#0b1c3b;margin:0 0 8px 0;font-size:20px}
+    .success-box p{color:#59677b;margin:0 0 18px 0;font-size:15px}
+    @media(max-width:540px){
       .wrap{margin:14px auto;padding:0 10px}
       .hero,.section{padding:25px 21px}
+      .hero{flex-direction:column-reverse;gap:16px}
+      .hero-logo{width:95px;max-width:none}
       .actions,.form-row{grid-template-columns:1fr}
       .btn.primary{grid-column:auto}
     }
@@ -53,11 +60,14 @@
   <main class="wrap">
     <article class="card">
       <header class="hero">
-        <div class="eyebrow">Evaluarea proprietăților imobiliare</div>
-        <h1>Popescu Cristian Alin</h1>
-        <p>Evaluator autorizat ANEVAR</p>
-        <p>Specializarea EPI</p>
-        <span class="badge">Legitimație nr. 9765 · Timișoara</span>
+        <div class="hero-text">
+          <div class="eyebrow">Evaluarea proprietăților imobiliare</div>
+          <h1>Popescu Cristian Alin</h1>
+          <p>Evaluator autorizat ANEVAR</p>
+          <p>Specializarea EPI</p>
+          <span class="badge">Legitimație nr. 9765 · Timișoara</span>
+        </div>
+        <img src="logo.jpg" alt="Logo PCA" class="hero-logo">
       </header>
 
       <section class="section">
@@ -91,9 +101,9 @@
 
       <section class="section" id="cere-oferta">
         <h2>Solicită o ofertă de evaluare</h2>
-        <p class="note" style="margin-top:0;margin-bottom:18px;">Completează detaliile de mai jos și atașează documentele disponibile (extras CF, releveu, acte de proprietate) pentru o estimare rapidă de preț și termen.</p>
+        <p id="form-intro" class="note" style="margin-top:0;margin-bottom:18px;">Completează detaliile de mai jos și atașează documentele disponibile (extras CF, releveu, acte de proprietate) pentru o estimare rapidă de preț și termen.</p>
 
-        <form action="https://forminit.com/f/thx47v65jvk" method="POST" enctype="multipart/form-data">
+        <form id="oferta-form" action="https://forminit.com/f/thx47v65jvk" method="POST" enctype="multipart/form-data">
           <div class="form-group">
             <label class="form-label" for="nume">Nume și prenume / Firmă *</label>
             <input class="form-control" id="nume" type="text" name="fi-sender-fullName" required placeholder="Ex: Popescu Ion / SC Exemplu SRL">
@@ -137,8 +147,14 @@
             <span>Sunt de acord cu <a href="gdpr.html" target="_blank">prelucrarea datelor și a documentelor</a> transmise strict în scopul întocmirii ofertei de evaluare. *</span>
           </label>
 
-          <button class="btn navy" type="submit">Trimite cererea de ofertă</button>
+          <button id="submit-btn" class="btn navy" type="submit">Trimite cererea de ofertă</button>
         </form>
+
+        <div id="mesaj-succes" class="success-box">
+          <h3>Mulțumim!</h3>
+          <p>Formularul a fost trimis cu succes.</p>
+          <button type="button" class="btn" onclick="reseteazaFormular()" style="margin: 0 auto;">Înapoi la pagina anterioară</button>
+        </div>
       </section>
     </article>
     <footer class="foot">
@@ -146,5 +162,8 @@
       <a href="gdpr.html">Informare GDPR și Politica de Confidențialitate</a>
     </footer>
   </main>
-</body>
-</html>
+
+  <script>
+    const form = document.getElementById("oferta-form");
+    const formIntro = document.getElementById("form-intro");
+    const mesajSucces = document.getElementById("mesaj-succes");
