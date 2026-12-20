@@ -31,8 +31,8 @@
     ul{padding-left:22px;line-height:1.9;margin:0}
     li::marker{color:#bc9037}
     .note{font-size:13px;color:#59677b;line-height:1.5;margin-top:14px}
-    .foot{text-align:center;color:#5e6877;font-size:12px;padding:20px}
-    /* Stiluri formular */
+    .foot{text-align:center;color:#5e6877;font-size:12px;padding:20px;line-height:1.6}
+    .foot a{color:#123f83;text-decoration:underline}
     .form-group{margin-bottom:15px}
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .form-label{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:#102345}
@@ -40,6 +40,7 @@
     .form-control:focus{outline:none;border-color:#cda44e;box-shadow:0 0 0 3px #cda44e33}
     .file-box{padding:14px;background:#f8f9fb;border:1px dashed #cda44e;border-radius:11px;margin-bottom:15px}
     .check-label{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#59677b;cursor:pointer;line-height:1.4;margin-bottom:16px}
+    .check-label a{color:#123f83;text-decoration:underline}
     @media(max-width:480px){
       .wrap{margin:14px auto;padding:0 10px}
       .hero,.section{padding:25px 21px}
@@ -92,7 +93,7 @@
         <h2>Solicită o ofertă de evaluare</h2>
         <p class="note" style="margin-top:0;margin-bottom:18px;">Completează detaliile de mai jos și atașează documentele disponibile (extras CF, releveu, acte de proprietate) pentru o estimare rapidă de preț și termen.</p>
 
-        <form action="https://forminit.com/f/thx47v65jvk" method="POST" enctype="multipart/form-data">
+        <form action="https://forminit.com/thx47v65jvk" method="POST" enctype="multipart/form-data">
           <div class="form-group">
             <label class="form-label" for="nume">Nume și prenume / Firmă *</label>
             <input class="form-control" id="nume" type="text" name="fi-sender-fullName" required placeholder="Ex: Popescu Ion / SC Exemplu SRL">
@@ -132,15 +133,18 @@
           </div>
 
           <label class="check-label">
-            <input type="checkbox" required style="margin-top:3px;">
-            <span>Sunt de acord cu prelucrarea datelor și a documentelor transmise strict în scopul întocmirii ofertei de evaluare.</span>
+            <input type="checkbox" name="fi-checkbox-gdpr" value="Da, sunt de acord" required oninvalid="this.setCustomValidity('Te rugăm să bifezi acordul pentru prelucrarea datelor înainte de a trimite cererea.')" oninput="this.setCustomValidity('')" style="margin-top:3px;">
+            <span>Sunt de acord cu <a href="gdpr.html" target="_blank">prelucrarea datelor și a documentelor</a> transmise strict în scopul întocmirii ofertei de evaluare. *</span>
           </label>
 
           <button class="btn navy" type="submit">Trimite cererea de ofertă</button>
         </form>
       </section>
     </article>
-    <footer class="foot">Pagină profesională de contact · Nu este un site oficial ANEVAR.</footer>
+    <footer class="foot">
+      Pagină profesională de contact · Nu este un site oficial ANEVAR.<br>
+      <a href="gdpr.html">Informare GDPR și Politica de Confidențialitate</a>
+    </footer>
   </main>
 </body>
 </html>
